@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EssilorStore — Panel de Administrador</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilosadmin.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <img src="img/logoluxo.png" alt="Logo" onerror="this.parentElement.textContent='📦'">
+    </div>
+    <span class="brand-name">EssilorStore</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Administración</div>
+    <ul>
+      <li>
+        <a href="admin.html" class="nav-item active">
+          <svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4 4h2v14h-2zm4-2h2v16h-2z"/></svg>
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-item" id="navUsuarios">
+          <svg viewBox="0 0 24 24"><path d="M17 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2zm-7-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm7 6h-14v-2a4 4 0 0 1 8-0h6v2z"/></svg>
+          Usuarios
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-item" id="navLogs">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4m0-16v2m0 10v2m7-14h-4v2h4V5zm0 10H9v2h7v-2zm4-8h-2v2h2V7zm0 8h-2v2h2v-2z"/></svg>
+          Logs de Actividad
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-item" id="navBackup">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Backup
+        </a>
+      </li>
+    </ul>
+    <div class="nav-label">Sistema</div>
+    <ul>
+      <li>
+        <a href="inventario.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM4 5h16a1 1 0 0 0 0-2H4a1 1 0 0 0 0 2z"/></svg>
+          Ver Inventario
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="#" class="logout-btn" id="btnLogout">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Cerrar sesión
+    </a>
+  </div>
+</aside>
+
+<!-- TOGGLE MOBILE -->
+<button class="sidebar-toggle" id="sidebarToggle">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="breadcrumb">
+      <span>Sistema</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="active" id="titlePage">Dashboard</span>
+    </div>
+    <div class="topbar-user">
+      <span id="usuarioLoggeado">Admin</span>
+      <img src="img/logoluxo.png" alt="Usuario" class="user-avatar" onerror="this.textContent='👤'">
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ════════════════ DASHBOARD ════════════════ -->
+    <section id="sectionDashboard" class="section-active">
+      <h1 class="section-title">Panel de Control</h1>
+      
+      <div class="stats-grid">
+        <div class="stat-card" style="--accent-c:#2563eb">
+          <div class="stat-icon" style="background:rgba(37,99,235,0.12)">
+            <svg viewBox="0 0 24 24" style="stroke:#2563eb"><path d="M17 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Usuarios Registrados</div>
+            <div class="stat-value" id="statUsuarios">0</div>
+            <div class="stat-sub">activos en el sistema</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="--accent-c:#10b981">
+          <div class="stat-icon" style="background:rgba(16,185,129,0.12)">
+            <svg viewBox="0 0 24 24" style="stroke:#10b981"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Administradores</div>
+            <div class="stat-value" id="statAdmins">0</div>
+            <div class="stat-sub">con permisos</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="--accent-c:#f59e0b">
+          <div class="stat-icon" style="background:rgba(245,158,11,0.12)">
+            <svg viewBox="0 0 24 24" style="stroke:#f59e0b"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Eventos Registrados</div>
+            <div class="stat-value" id="statEventos">0</div>
+            <div class="stat-sub">en los últimos 7 días</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="--accent-c:#8b5cf6">
+          <div class="stat-icon" style="background:rgba(139,92,246,0.12)">
+            <svg viewBox="0 0 24 24" style="stroke:#8b5cf6"><path d="M9 12l2 2 4-4M7 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5l-5 5v-5z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Productos</div>
+            <div class="stat-value" id="statProductos">0</div>
+            <div class="stat-sub">en inventario</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3 class="card-title">Actividad Reciente</h3>
+          <div class="activity-list" id="activityList">
+            <p class="empty-state">No hay eventos registrados</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Acciones Rápidas</h3>
+          <div class="quick-actions">
+            <button class="action-btn" id="btnNuevoUsuario">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Nuevo Usuario</span>
+            </button>
+            <button class="action-btn" id="btnExportarDatos">
+              <svg viewBox="0 0 24 24"><path d="M4 14v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>Exportar Datos</span>
+            </button>
+            <button class="action-btn" id="btnLimpiarLogs">
+              <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2h4a1 1 0 0 1 0 2h-1"/></svg>
+              <span>Limpiar Logs</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ USUARIOS ════════════════ -->
+    <section id="sectionUsuarios" class="section-hidden">
+      <h1 class="section-title">Gestión de Usuarios</h1>
+      
+      <div class="card">
+        <div class="card-header">
+          <input type="text" id="searchUsuarios" class="search-input" placeholder="Buscar usuario...">
+          <button class="btn-primary" id="btnAgregarUsuario">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Agregar Usuario
+          </button>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Fecha Registro</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="usuariosTableBody">
+              <tr><td colspan="7" class="empty-state">Cargando usuarios...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ LOGS ════════════════ -->
+    <section id="sectionLogs" class="section-hidden">
+      <h1 class="section-title">Logs de Actividad</h1>
+      
+      <div class="card">
+        <div class="card-header">
+          <div class="filter-group">
+            <select id="filterTipoEvento" class="filter-select">
+              <option value="">Todos los eventos</option>
+              <option value="login">Inicios de sesión</option>
+              <option value="registro">Registros</option>
+              <option value="producto">Productos</option>
+              <option value="movimiento">Movimientos</option>
+              <option value="usuario">Gestión de usuarios</option>
+            </select>
+            <input type="text" id="searchLogs" class="search-input" placeholder="Buscar en logs...">
+          </div>
+          <button class="btn-secondary" id="btnExportarLogs">
+            <svg viewBox="0 0 24 24"><path d="M4 14v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportar
+          </button>
+        </div>
+
+        <div class="logs-container" id="logsContainer">
+          <p class="empty-state">Cargando logs...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════ BACKUP ════════════════ -->
+    <section id="sectionBackup" class="section-hidden">
+      <h1 class="section-title">Sistema de Backup</h1>
+      
+      <div class="cards-grid">
+        <div class="card">
+          <h3 class="card-title">Hacer Backup</h3>
+          <p class="card-description">Descarga una copia de seguridad de todos los datos del sistema</p>
+          <button class="btn-primary btn-large" id="btnDescargarBackup">
+            <svg viewBox="0 0 24 24"><path d="M4 14v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M7 10l5 5 5-5M12 15V3"/></svg>
+            Descargar Backup
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Restaurar Backup</h3>
+          <p class="card-description">Restaura datos desde un archivo de backup anteriormente guardado</p>
+          <label class="btn-primary btn-large" style="cursor:pointer">
+            <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m0 0l4 4M17 8v12m0 0l4-4m0 0l-4-4"/></svg>
+            <span>Seleccionar Archivo</span>
+            <input type="file" id="backupFile" accept=".json" style="display:none">
+          </label>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Historial de Backups</h3>
+          <div class="backup-list" id="backupList">
+            <p class="empty-state">Sin backups registrados</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+
+<!-- ════════════════ MODALES ════════════════ -->
+
+<!-- Modal: Nuevo/Editar Usuario -->
+<div class="modal" id="modalUsuario">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalUsuarioTitle">Nuevo Usuario</h2>
+      <button class="modal-close" id="closeModalUsuario">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="formUsuario" class="modal-form">
+      <div class="form-group">
+        <label class="form-label">Nombre Completo</label>
+        <input type="text" id="modalNombre" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Usuario</label>
+        <input type="text" id="modalUsuario" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Correo</label>
+        <input type="email" id="modalCorreo" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <input type="password" id="modalContrasena" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rol</label>
+        <select id="modalRol" class="form-input" required>
+          <option value="usuario">Usuario Regular</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelModalUsuario">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Confirmar Eliminación -->
+<div class="modal" id="modalConfirm">
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <h2>Confirmar Acción</h2>
+    </div>
+    <p id="modalConfirmMsg">¿Estás seguro de que deseas continuar?</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelConfirm">Cancelar</button>
+      <button class="btn-danger" id="confirmAction">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ver Detalles Usuario -->
+<div class="modal" id="modalDetallesUsuario">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Detalles del Usuario</h2>
+      <button class="modal-close" id="closeModalDetalles">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Usuario</span>
+          <span class="detail-value" id="detailUsuario">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Nombre</span>
+          <span class="detail-value" id="detailNombre">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Correo</span>
+          <span class="detail-value" id="detailCorreo">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Rol</span>
+          <span class="detail-value" id="detailRol">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Fecha Registro</span>
+          <span class="detail-value" id="detailFecha">-</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Último Login</span>
+          <span class="detail-value" id="detailUltimoLogin">-</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Cambiar Rol</h4>
+        <div class="detail-actions">
+          <select id="detalleRolSelect" class="form-input">
+            <option value="usuario">Usuario Regular</option>
+            <option value="admin">Administrador</option>
+          </select>
+          <button class="btn-primary" id="btnGuardarRol">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════════════
+// SISTEMA DE ADMINISTRACIÓN - ESSILOR STORE
+// ════════════════════════════════════════════════════════════════════════════
+
+class AdminSystem {
+  constructor() {
+    this.currentUser = null;
+    this.usuarios = [];
+    this.logs = [];
+    this.backups = [];
+    this.currentSection = 'dashboard';
+    this.usuarioEnEdicion = null;
+    this.init();
+  }
+
+  init() {
+    this.verificarAutenticacion();
+    this.cargarDatos();
+    this.setupEventListeners();
+    this.actualizarDashboard();
+  }
+
+  verificarAutenticacion() {
+    const sesion = JSON.parse(localStorage.getItem('essilorSesion') || 'null');
+    if (!sesion || sesion.rol !== 'admin') {
+      window.location.href = 'login.html';
+      return;
+    }
+    this.currentUser = sesion;
+    document.getElementById('usuarioLoggeado').textContent = sesion.usuario;
+  }
+
+  cargarDatos() {
+    this.usuarios = JSON.parse(localStorage.getItem('essilorUsers') || '[]');
+    this.logs = JSON.parse(localStorage.getItem('essilorLogs') || '[]');
+    this.backups = JSON.parse(localStorage.getItem('essilorBackups') || '[]');
+  }
+
+  guardarDatos() {
+    localStorage.setItem('essilorUsers', JSON.stringify(this.usuarios));
+    localStorage.setItem('essilorLogs', JSON.stringify(this.logs));
+    localStorage.setItem('essilorBackups', JSON.stringify(this.backups));
+  }
+
+  registrarLog(evento, usuario, descripcion, tipo = 'sistema') {
+    const log = {
+      id: 'log_' + Date.now(),
+      timestamp: new Date().toISOString(),
+      usuario: usuario || this.currentUser.usuario,
+      tipo: tipo,
+      evento: evento,
+      descripcion: descripcion,
+      ip: 'local'
+    };
+    this.logs.unshift(log);
+    localStorage.setItem('essilorLogs', JSON.stringify(this.logs));
+  }
+
+  setupEventListeners() {
+    // Navegación
+    document.getElementById('navUsuarios').addEventListener('click', () => this.mostrarSeccion('usuarios'));
+    document.getElementById('navLogs').addEventListener('click', () => this.mostrarSeccion('logs'));
+    document.getElementById('navBackup').addEventListener('click', () => this.mostrarSeccion('backup'));
+
+    // Botones principales
+    document.getElementById('btnNuevoUsuario').addEventListener('click', () => this.abrirModalUsuario());
+    document.getElementById('btnAgregarUsuario').addEventListener('click', () => this.abrirModalUsuario());
+    document.getElementById('btnLogout').addEventListener('click', () => this.logout());
+
+    // Modales
+    document.getElementById('closeModalUsuario').addEventListener('click', () => this.cerrarModalUsuario());
+    document.getElementById('cancelModalUsuario').addEventListener('click', () => this.cerrarModalUsuario());
+    document.getElementById('formUsuario').addEventListener('submit', (e) => this.guardarUsuario(e));
+
+    document.getElementById('closeModalDetalles').addEventListener('click', () => this.cerrarModalDetalles());
+    document.getElementById('btnGuardarRol').addEventListener('click', () => this.guardarCambioRol());
+
+    // Búsqueda y filtros
+    document.getElementById('searchUsuarios').addEventListener('input', (e) => this.filtrarUsuarios(e.target.value));
+    document.getElementById('searchLogs').addEventListener('input', (e) => this.filtrarLogs());
+    document.getElementById('filterTipoEvento').addEventListener('change', () => this.filtrarLogs());
+
+    // Acciones rápidas
+    document.getElementById('btnExportarDatos').addEventListener('click', () => this.exportarDatos());
+    document.getElementById('btnLimpiarLogs').addEventListener('click', () => this.limpiarLogs());
+    document.getElementById('btnDescargarBackup').addEventListener('click', () => this.descargarBackup());
+    document.getElementById('backupFile').addEventListener('change', (e) => this.restaurarBackup(e));
+
+    // Sidebar mobile
+    document.getElementById('sidebarToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('active');
+    });
+  }
+
+  mostrarSeccion(seccion) {
+    document.querySelectorAll('[id^="section"]').forEach(el => {
+      el.classList.remove('section-active');
+      el.classList.add('section-hidden');
+    });
+    
+    const sectionId = `section${seccion.charAt(0).toUpperCase() + seccion.slice(1)}`;
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.classList.add('section-active');
+      section.classList.remove('section-hidden');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    event.target.closest('.nav-item').classList.add('active');
+
+    this.currentSection = seccion;
+
+    if (seccion === 'usuarios') this.cargarUsuarios();
+    if (seccion === 'logs') this.cargarLogs();
+    if (seccion === 'backup') this.cargarBackups();
+
+    document.getElementById('titlePage').textContent = 
+      seccion.charAt(0).toUpperCase() + seccion.slice(1);
+  }
+
+  actualizarDashboard() {
+    const productos = JSON.parse(localStorage.getItem('productos') || '[]');
+    const eventosRecientes = this.logs.slice(0, 10);
+    
+    document.getElementById('statUsuarios').textContent = this.usuarios.length;
+    document.getElementById('statAdmins').textContent = this.usuarios.filter(u => u.rol === 'admin').length;
+    document.getElementById('statEventos').textContent = eventosRecientes.length;
+    document.getElementById('statProductos').textContent = productos.length;
+
+    const activityList = document.getElementById('activityList');
+    if (eventosRecientes.length === 0) {
+      activityList.innerHTML = '<p class="empty-state">No hay eventos registrados</p>';
+      return;
+    }
+
+    activityList.innerHTML = eventosRecientes.map(log => `
+      <div class="activity-item">
+        <div class="activity-icon">${this.getIconoTipo(log.tipo)}</div>
+        <div class="activity-info">
+          <div class="activity-title">${log.evento}</div>
+          <div class="activity-sub">${log.usuario} • ${this.formatearFecha(log.timestamp)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  cargarUsuarios() {
+    const tbody = document.getElementById('usuariosTableBody');
+    if (this.usuarios.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No hay usuarios registrados</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = this.usuarios.map(usuario => `
+      <tr>
+        <td><strong>${usuario.usuario}</strong></td>
+        <td>${usuario.nombre}</td>
+        <td>${usuario.correo}</td>
+        <td>
+          <span class="badge badge-${usuario.rol === 'admin' ? 'primary' : 'secondary'}">
+            ${usuario.rol === 'admin' ? '👑 Admin' : '👤 Usuario'}
+          </span>
+        </td>
+        <td>${this.formatearFecha(usuario.fechaRegistro)}</td>
+        <td>
+          <span class="badge badge-success">Activo</span>
+        </td>
+        <td>
+          <div class="action-buttons">
+            <button class="btn-icon" onclick="admin.verDetallesUsuario('${usuario.usuario}')" title="Ver detalles">
+              <svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+            <button class="btn-icon" onclick="admin.abrirModalUsuario('${usuario.usuario}')" title="Editar">
+              <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="btn-icon btn-danger" onclick="admin.confirmarEliminar('${usuario.usuario}')" title="Eliminar">
+              <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2h4a1 1 0 0 1 0 2h-1"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  cargarLogs() {
+    this.mostrarLogs(this.logs);
+  }
+
+  mostrarLogs(logs) {
+    const container = document.getElementById('logsContainer');
+    if (logs.length === 0) {
+      container.innerHTML = '<p class="empty-state">No hay logs disponibles</p>';
+      return;
+    }
+
+    container.innerHTML = '<div class="logs-list">' + logs.slice(0, 100).map(log => `
+      <div class="log-item">
+        <div class="log-header">
+          <span class="log-tipo">${log.tipo.toUpperCase()}</span>
+          <span class="log-timestamp">${this.formatearFecha(log.timestamp)}</span>
+        </div>
+        <div class="log-body">
+          <strong>${log.evento}</strong> - ${log.usuario}
+          <p class="log-description">${log.descripcion}</p>
+        </div>
+      </div>
+    `).join('') + '</div>';
+  }
+
+  filtrarLogs() {
+    const searchTerm = document.getElementById('searchLogs').value.toLowerCase();
+    const tipoFiltro = document.getElementById('filterTipoEvento').value;
+
+    const logsFiltrados = this.logs.filter(log => {
+      const matchSearch = log.evento.toLowerCase().includes(searchTerm) || 
+                         log.usuario.toLowerCase().includes(searchTerm);
+      const matchTipo = !tipoFiltro || log.tipo === tipoFiltro;
+      return matchSearch && matchTipo;
+    });
+
+    this.mostrarLogs(logsFiltrados);
+  }
+
+  filtrarUsuarios(termino) {
+    const tbody = document.getElementById('usuariosTableBody');
+    const usuariosFiltrados = this.usuarios.filter(u => 
+      u.usuario.toLowerCase().includes(termino.toLowerCase()) ||
+      u.nombre.toLowerCase().includes(termino.toLowerCase()) ||
+      u.correo.toLowerCase().includes(termino.toLowerCase())
+    );
+
+    if (usuariosFiltrados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No se encontraron usuarios</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = usuariosFiltrados.map(usuario => `
+      <tr>
+        <td><strong>${usuario.usuario}</strong></td>
+        <td>${usuario.nombre}</td>
+        <td>${usuario.correo}</td>
+        <td>
+          <span class="badge badge-${usuario.rol === 'admin' ? 'primary' : 'secondary'}">
+            ${usuario.rol === 'admin' ? '👑 Admin' : '👤 Usuario'}
+          </span>
+        </td>
+        <td>${this.formatearFecha(usuario.fechaRegistro)}</td>
+        <td>
+          <span class="badge badge-success">Activo</span>
+        </td>
+        <td>
+          <div class="action-buttons">
+            <button class="btn-icon" onclick="admin.verDetallesUsuario('${usuario.usuario}')" title="Ver detalles">
+              <svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+            <button class="btn-icon" onclick="admin.abrirModalUsuario('${usuario.usuario}')" title="Editar">
+              <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="btn-icon btn-danger" onclick="admin.confirmarEliminar('${usuario.usuario}')" title="Eliminar">
+              <svg viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2h4a1 1 0 0 1 0 2h-1"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  abrirModalUsuario(usuarioEdit = null) {
+    const modal = document.getElementById('modalUsuario');
+    const form = document.getElementById('formUsuario');
+    
+    if (usuarioEdit) {
+      const usuario = this.usuarios.find(u => u.usuario === usuarioEdit);
+      if (usuario) {
+        document.getElementById('modalUsuarioTitle').textContent = 'Editar Usuario';
+        document.getElementById('modalNombre').value = usuario.nombre;
+        document.getElementById('modalUsuario').value = usuario.usuario;
+        document.getElementById('modalCorreo').value = usuario.correo;
+        document.getElementById('modalContrasena').value = '';
+        document.getElementById('modalRol').value = usuario.rol;
+        document.getElementById('modalUsuario').disabled = true;
+        this.usuarioEnEdicion = usuarioEdit;
+      }
+    } else {
+      document.getElementById('modalUsuarioTitle').textContent = 'Nuevo Usuario';
+      form.reset();
+      document.getElementById('modalUsuario').disabled = false;
+      this.usuarioEnEdicion = null;
+    }
+    
+    modal.classList.add('active');
+  }
+
+  cerrarModalUsuario() {
+    document.getElementById('modalUsuario').classList.remove('active');
+    document.getElementById('formUsuario').reset();
+    this.usuarioEnEdicion = null;
+  }
+
+  guardarUsuario(e) {
+    e.preventDefault();
+    
+    const nombre = document.getElementById('modalNombre').value;
+    const usuario = document.getElementById('modalUsuario').value;
+    const correo = document.getElementById('modalCorreo').value;
+    const contrasena = document.getElementById('modalContrasena').value;
+    const rol = document.getElementById('modalRol').value;
+
+    if (this.usuarioEnEdicion) {
+      // Editar usuario
+      const idx = this.usuarios.findIndex(u => u.usuario === this.usuarioEnEdicion);
+      if (idx !== -1) {
+        this.usuarios[idx].nombre = nombre;
+        this.usuarios[idx].correo = correo;
+        if (contrasena) this.usuarios[idx].contrasena = contrasena;
+        this.usuarios[idx].rol = rol;
+        
+        this.registrarLog('usuario_actualizado', this.currentUser.usuario, `Usuario ${usuario} actualizado`, 'usuario');
+        alert('Usuario actualizado correctamente');
+      }
+    } else {
+      // Nuevo usuario
+      if (this.usuarios.find(u => u.usuario === usuario)) {
+        alert('El usuario ya existe');
+        return;
+      }
+
+      const nuevoUsuario = {
+        id: 'user_' + Date.now(),
+        usuario,
+        nombre,
+        correo,
+        contrasena,
+        rol,
+        fechaRegistro: new Date().toISOString(),
+        ultimoLogin: null
+      };
+
+      this.usuarios.push(nuevoUsuario);
+      this.registrarLog('usuario_creado', this.currentUser.usuario, `Nuevo usuario: ${usuario}`, 'usuario');
+      alert('Usuario creado correctamente');
+    }
+
+    this.guardarDatos();
+    this.cerrarModalUsuario();
+    if (this.currentSection === 'usuarios') this.cargarUsuarios();
+  }
+
+  verDetallesUsuario(usuarioNombre) {
+    const usuario = this.usuarios.find(u => u.usuario === usuarioNombre);
+    if (!usuario) return;
+
+    document.getElementById('detailUsuario').textContent = usuario.usuario;
+    document.getElementById('detailNombre').textContent = usuario.nombre;
+    document.getElementById('detailCorreo').textContent = usuario.correo;
+    document.getElementById('detailRol').textContent = usuario.rol === 'admin' ? '👑 Administrador' : '👤 Usuario Regular';
+    document.getElementById('detailFecha').textContent = this.formatearFecha(usuario.fechaRegistro);
+    document.getElementById('detailUltimoLogin').textContent = usuario.ultimoLogin ? this.formatearFecha(usuario.ultimoLogin) : 'Nunca';
+    document.getElementById('detalleRolSelect').value = usuario.rol;
+
+    this.usuarioEnEdicion = usuarioNombre;
+    document.getElementById('modalDetallesUsuario').classList.add('active');
+  }
+
+  cerrarModalDetalles() {
+    document.getElementById('modalDetallesUsuario').classList.remove('active');
+  }
+
+  guardarCambioRol() {
+    const nuevoRol = document.getElementById('detalleRolSelect').value;
+    const usuario = this.usuarios.find(u => u.usuario === this.usuarioEnEdicion);
+    
+    if (usuario) {
+      usuario.rol = nuevoRol;
+      this.guardarDatos();
+      this.registrarLog('rol_cambiado', this.currentUser.usuario, `Rol de ${usuario.usuario} cambiado a ${nuevoRol}`, 'usuario');
+      alert('Rol actualizado correctamente');
+      this.cerrarModalDetalles();
+      if (this.currentSection === 'usuarios') this.cargarUsuarios();
+    }
+  }
+
+  confirmarEliminar(usuarioNombre) {
+    const modal = document.getElementById('modalConfirm');
+    document.getElementById('modalConfirmMsg').textContent = 
+      `¿Eliminar el usuario "${usuarioNombre}"? Esta acción no se puede deshacer.`;
+    
+    document.getElementById('cancelConfirm').onclick = () => modal.classList.remove('active');
+    document.getElementById('confirmAction').onclick = () => {
+      this.eliminarUsuario(usuarioNombre);
+      modal.classList.remove('active');
+    };
+    
+    modal.classList.add('active');
+  }
+
+  eliminarUsuario(usuarioNombre) {
+    const idx = this.usuarios.findIndex(u => u.usuario === usuarioNombre);
+    if (idx !== -1) {
+      this.usuarios.splice(idx, 1);
+      this.guardarDatos();
+      this.registrarLog('usuario_eliminado', this.currentUser.usuario, `Usuario ${usuarioNombre} eliminado`, 'usuario');
+      this.cargarUsuarios();
+      alert('Usuario eliminado correctamente');
+    }
+  }
+
+  cargarBackups() {
+    const list = document.getElementById('backupList');
+    if (this.backups.length === 0) {
+      list.innerHTML = '<p class="empty-state">Sin backups registrados</p>';
+      return;
+    }
+
+    list.innerHTML = this.backups.map(backup => `
+      <div class="backup-item">
+        <div class="backup-info">
+          <div class="backup-name">${backup.nombre}</div>
+          <div class="backup-date">${this.formatearFecha(backup.fecha)}</div>
+        </div>
+        <button class="btn-icon" onclick="admin.restaurarBackupDirecto('${backup.id}')">
+          <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m0 0l4 4M17 8v12m0 0l4-4m0 0l-4-4"/></svg>
+        </button>
+      </div>
+    `).join('');
+  }
+
+  descargarBackup() {
+    const backup = {
+      fecha: new Date().toISOString(),
+      usuarios: this.usuarios,
+      productos: JSON.parse(localStorage.getItem('productos') || '[]'),
+      movimientos: JSON.parse(localStorage.getItem('movimientos') || '[]'),
+      categorias: JSON.parse(localStorage.getItem('categorias') || '[]'),
+      logs: this.logs
+    };
+
+    const backupRegistro = {
+      id: 'backup_' + Date.now(),
+      nombre: `Backup_${new Date().toLocaleDateString().replace(/\//g, '-')}_${new Date().getHours()}-${new Date().getMinutes()}`,
+      fecha: new Date().toISOString(),
+      tamaño: JSON.stringify(backup).length
+    };
+
+    this.backups.unshift(backupRegistro);
+    localStorage.setItem('essilorBackups', JSON.stringify(this.backups));
+
+    const elemento = document.createElement('a');
+    elemento.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backup, null, 2));
+    elemento.download = `essilor_backup_${Date.now()}.json`;
+    elemento.click();
+
+    this.registrarLog('backup_descargado', this.currentUser.usuario, 'Backup del sistema descargado', 'sistema');
+    this.cargarBackups();
+    alert('Backup descargado correctamente');
+  }
+
+  restaurarBackup(e) {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+
+    const reader = new FileReader();
+    reader.onload = (evento) => {
+      try {
+        const backup = JSON.parse(evento.target.result);
+        
+        localStorage.setItem('essilorUsers', JSON.stringify(backup.usuarios || []));
+        localStorage.setItem('productos', JSON.stringify(backup.productos || []));
+        localStorage.setItem('movimientos', JSON.stringify(backup.movimientos || []));
+        localStorage.setItem('categorias', JSON.stringify(backup.categorias || []));
+        
+        this.registrarLog('backup_restaurado', this.currentUser.usuario, 'Datos restaurados desde backup', 'sistema');
+        alert('Backup restaurado correctamente. La página se recargará.');
+        location.reload();
+      } catch (err) {
+        alert('Error al restaurar backup: ' + err.message);
+      }
+    };
+    reader.readAsText(archivo);
+  }
+
+  restaurarBackupDirecto(backupId) {
+    const backup = this.backups.find(b => b.id === backupId);
+    if (!backup) return;
+
+    alert('Función de restauración desde historial en desarrollo');
+  }
+
+  exportarDatos() {
+    const datos = {
+      fecha_exportacion: new Date().toISOString(),
+      usuarios: this.usuarios,
+      productos: JSON.parse(localStorage.getItem('productos') || '[]'),
+      movimientos: JSON.parse(localStorage.getItem('movimientos') || '[]'),
+      categorias: JSON.parse(localStorage.getItem('categorias') || '[]'),
+      logs: this.logs
+    };
+
+    const elemento = document.createElement('a');
+    elemento.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(datos, null, 2));
+    elemento.download = `essilor_export_${Date.now()}.json`;
+    elemento.click();
+
+    this.registrarLog('datos_exportados', this.currentUser.usuario, 'Datos del sistema exportados', 'sistema');
+  }
+
+  limpiarLogs() {
+    const modal = document.getElementById('modalConfirm');
+    document.getElementById('modalConfirmMsg').textContent = 
+      '¿Limpiar todos los logs de actividad? Esta acción no se puede deshacer.';
+    
+    document.getElementById('cancelConfirm').onclick = () => modal.classList.remove('active');
+    document.getElementById('confirmAction').onclick = () => {
+      this.logs = [];
+      this.guardarDatos();
+      this.registrarLog('logs_limpiados', this.currentUser.usuario, 'Todos los logs han sido eliminados', 'sistema');
+      if (this.currentSection === 'logs') this.cargarLogs();
+      modal.classList.remove('active');
+      alert('Logs limpiados correctamente');
+    };
+    
+    modal.classList.add('active');
+  }
+
+  logout() {
+    this.registrarLog('logout', this.currentUser.usuario, 'Admin cerró sesión', 'login');
+    localStorage.removeItem('essilorSesion');
+    window.location.href = 'login.html';
+  }
+
+  formatearFecha(isoString) {
+    if (!isoString) return '-';
+    const fecha = new Date(isoString);
+    return fecha.toLocaleDateString('es-ES') + ' ' + fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  getIconoTipo(tipo) {
+    const iconos = {
+      'login': '🔐',
+      'usuario': '👤',
+      'producto': '📦',
+      'movimiento': '↔️',
+      'sistema': '⚙️'
+    };
+    return iconos[tipo] || '📝';
+  }
+}
+
+// Inicializar el sistema de admin
+const admin = new AdminSystem();
+</script>
+
+</body>
+</html>

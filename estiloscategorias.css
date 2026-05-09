@@ -1,0 +1,249 @@
+/* ══════════════════════════════════════
+   ESTILOSCATEGORIAS.CSS — EssilorStore
+   ══════════════════════════════════════ */
+
+/* ─── KPI STRIP ─── */
+.cat-kpi-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.cat-kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 28px;
+  flex: 1;
+  min-width: 160px;
+  transition: background var(--transition);
+}
+.cat-kpi:hover { background: var(--surface); }
+
+.cat-kpi-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--kc) 12%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cat-kpi-icon svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: var(--kc); stroke-width: 2;
+}
+.cat-kpi-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--ink); line-height: 1;
+}
+.cat-kpi-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--ink-soft); margin-top: 3px;
+}
+
+.kpi-divider {
+  width: 1px; height: 50px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ─── LAYOUT PRINCIPAL ─── */
+.cat-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+}
+
+/* ─── GRID DE TARJETAS ─── */
+.cat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 20px 24px 24px;
+}
+
+.cat-grid-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 20px;
+  text-align: center;
+}
+.cat-grid-empty span {
+  font-size: 44px;
+  opacity: 0.25;
+}
+.cat-grid-empty p {
+  font-size: 14px;
+  color: rgba(15,23,42,0.35);
+  font-weight: 500;
+}
+
+/* ─── TARJETA CATEGORÍA ─── */
+.cat-card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--cat-color, #2563eb);
+  border-radius: 14px 14px 0 0;
+}
+.cat-card:hover {
+  border-color: color-mix(in srgb, var(--cat-color) 40%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+.cat-card.active {
+  border-color: var(--cat-color, var(--sky));
+  background: color-mix(in srgb, var(--cat-color) 5%, white);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--cat-color) 20%, transparent);
+}
+
+.cat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.cat-card-badge {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cat-color) 15%, transparent);
+  color: var(--cat-color);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800;
+  flex-shrink: 0;
+}
+
+.cat-card-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.cat-card:hover .cat-card-actions { opacity: 1; }
+
+.cat-card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cat-card-desc {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.cat-card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.cat-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: color-mix(in srgb, var(--cat-color) 12%, transparent);
+  color: var(--cat-color);
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+}
+.cat-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border-radius: 6px;
+  font-size: 11px; font-weight: 600;
+}
+
+/* ─── PANEL PRODUCTOS ─── */
+#prodPanel .section-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.cat-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 24px;
+  text-align: center;
+}
+.cat-empty-icon { font-size: 40px; opacity: 0.25; }
+.cat-empty-state p {
+  font-size: 14px;
+  color: rgba(15,23,42,0.3);
+  font-weight: 500;
+}
+
+/* ─── COLOR PICKER ─── */
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.color-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  outline: none;
+  position: relative;
+}
+.color-dot:hover { transform: scale(1.15); }
+.color-dot.active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px rgba(0,0,0,0.15);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .cat-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .cat-kpi-strip { flex-direction: column; align-items: stretch; }
+  .kpi-divider { width: 100%; height: 1px; }
+  .cat-kpi { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .cat-cards-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 380px) {
+  .cat-cards-grid { grid-template-columns: 1fr; }
+}

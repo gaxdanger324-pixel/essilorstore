@@ -1,0 +1,265 @@
+🚀 INTEGRACIÓN SUPABASE - PRÓXIMOS PASOS
+═══════════════════════════════════════════════════════════════
+
+He configurado completamente tu proyecto EssilorStore para funcionar con Supabase.
+Aquí está exactamente qué hacer ahora:
+
+═══════════════════════════════════════════════════════════════
+
+📋 CHECKLIST RÁPIDO:
+
+✅ Paso 1: Crear tablas en Supabase (5 minutos)
+✅ Paso 2: Crear usuario admin (1 minuto)
+✅ Paso 3: Probar login (2 minutos)
+✅ Paso 4: Probar registro (2 minutos)
+
+═══════════════════════════════════════════════════════════════
+
+PASO 1️⃣: EJECUTAR SQL EN SUPABASE
+═══════════════════════════════════════════════════════════════
+
+INSTRUCCIONES:
+
+1. Ve a tu dashboard de Supabase:
+   https://supabase.com/dashboard
+
+2. Selecciona tu proyecto (ktunillaqymhehshyidh)
+
+3. En el lado izquierdo, busca "SQL Editor"
+   (O ve a: SQL → New Query)
+
+4. Copia TODO el contenido del archivo:
+   📄 supabase-setup.sql
+
+5. Pégalo en el editor SQL
+
+6. Haz clic en el botón "RUN" (abajo a la derecha)
+
+7. Espera a que termine. Deberías ver:
+   ✅ "Success: 1" (o varios Success)
+   ✅ Las 7 tablas creadas en el panel izquierdo
+
+Si ves algún error, copia el error completo y yo te ayudo a arreglarlo.
+
+═══════════════════════════════════════════════════════════════
+
+PASO 2️⃣: CREAR USUARIO ADMIN DE PRUEBA
+═══════════════════════════════════════════════════════════════
+
+En el mismo SQL Editor, ejecuta este comando:
+
+INSERT INTO usuarios (usuario, nombre, correo, contrasena, rol)
+VALUES ('admin', 'Administrador', 'admin@essilorstore.com', 'admin123', 'admin')
+ON CONFLICT (usuario) DO NOTHING;
+
+Deberías ver: ✅ Success: 1 row inserted
+
+═══════════════════════════════════════════════════════════════
+
+PASO 3️⃣: VERIFICAR QUE TODO FUNCIONA
+═══════════════════════════════════════════════════════════════
+
+VERIFICAR EN SUPABASE:
+
+1. En el panel izquierdo, haz clic en "usuarios"
+2. Deberías ver una fila con:
+   - usuario: "admin"
+   - nombre: "Administrador"
+   - correo: "admin@essilorstore.com"
+   - rol: "admin"
+
+✅ Si lo ves, ¡está funcionando!
+
+═══════════════════════════════════════════════════════════════
+
+PASO 4️⃣: PROBAR EN TU PROYECTO
+═══════════════════════════════════════════════════════════════
+
+A. PROBAR LOGIN:
+
+1. Abre en tu navegador:
+   file:///ruta/al/EssilorStore/login.html
+
+2. Ingresa las credenciales:
+   - Usuario: admin
+   - Contraseña: admin123
+
+3. Haz clic en "Iniciar sesión"
+
+4. Deberías ser redirigido a admin.html
+
+⚠️ Si ves un error "Error de conexión", verifica:
+   - ¿Estás conectado a internet?
+   - ¿Ejecutaste el SQL en Supabase?
+   - ¿Creaste el usuario admin?
+
+B. PROBAR REGISTRO:
+
+1. Ve a: login.html
+
+2. Haz clic en "Crear cuenta"
+
+3. Rellena el formulario:
+   - Nombre: Tu Nombre
+   - Usuario: tu_usuario
+   - Correo: tu@email.com
+   - Contraseña: password123
+
+4. Haz clic en "Crear cuenta"
+
+5. Deberías ver: "Cuenta creada exitosamente"
+
+6. Serás redirigido a login.html
+
+7. Intenta iniciar sesión con tus nuevas credenciales
+
+⚠️ Si falla, abre la consola (F12) y busca errores
+
+═══════════════════════════════════════════════════════════════
+
+VERIFICAR EN SUPABASE:
+
+Después de probar, ve a Supabase y verifica:
+
+✅ Nueva fila en tabla "usuarios" con tu nuevo usuario
+✅ Nueva fila en tabla "logs" con el evento de login/registro
+
+═══════════════════════════════════════════════════════════════
+
+📁 ARCHIVOS IMPORTANTES:
+
+1. supabase-config.js
+   └─ Funciones helper para Supabase
+   └─ Cargado automáticamente en login.html y registro.html
+
+2. SUPABASE-GUIA.html
+   └─ Guía completa interactiva
+   └─ Abre en navegador para más detalles
+
+3. SUPABASE-RESUMEN.txt
+   └─ Este documento con todo lo que necesitas
+
+═══════════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING - ERRORES COMUNES:
+
+ERROR: "Error de conexión"
+├─ Causa: No ejecutaste el SQL o no existe la tabla
+├─ Solución: Ve a PASO 1 y ejecuta supabase-setup.sql
+
+ERROR: "Usuario o contraseña incorrectos" (con admin/admin123)
+├─ Causa: No creaste el usuario admin
+├─ Solución: Ve a PASO 2 y ejecuta el INSERT
+
+ERROR: "CORS policy"
+├─ Causa: Problema con Supabase
+├─ Solución: Ve a Supabase → Auth → URL Configuration
+│             Agrega tu dominio
+
+ERROR: "Ese usuario ya existe"
+├─ Causa: Intentas crear un usuario con nombre duplicado
+├─ Solución: Usa un nombre de usuario diferente
+
+ERROR: "Ese email ya está registrado"
+├─ Causa: El email ya existe
+├─ Solución: Usa otro email
+
+═══════════════════════════════════════════════════════════════
+
+🔧 FUNCIONES DISPONIBLES (supabase-config.js):
+
+Para usar en otros archivos:
+
+// Búsqueda de usuario
+const usuario = await buscarUsuarioPorCredenciales(usuario, contrasena);
+
+// Crear usuario
+await crearUsuario({ usuario, nombre, correo, contrasena, rol });
+
+// Obtener datos
+const productos = await obtenerProductos();
+const categorias = await obtenerCategorias();
+const usuarios = await obtenerUsuarios();
+const logs = await obtenerLogs();
+
+// Registrar actividades
+await registrarLog(usuario_id, tipo, evento, descripcion);
+
+// Consultas genéricas
+const datos = await supabaseSelect('tabla', { eq: { campo: valor } });
+await supabaseInsert('tabla', { datos });
+await supabaseUpdate('tabla', id, { datos });
+await supabaseDelete('tabla', id);
+
+═══════════════════════════════════════════════════════════════
+
+📊 LO QUE SE CREÓ:
+
+Tablas:
+✅ usuarios - Para autenticación
+✅ productos - Inventario
+✅ movimientos - Entrada/salida
+✅ categorias - Categorías de productos
+✅ costos - Información de costos
+✅ logs - Auditoría de acciones
+✅ backups - Historial de backups
+
+Funciones:
+✅ supabaseSelect() - SELECT
+✅ supabaseInsert() - INSERT
+✅ supabaseUpdate() - UPDATE
+✅ supabaseDelete() - DELETE
+✅ buscarUsuarioPorCredenciales() - Login
+✅ crearUsuario() - Registro
+✅ obtenerProductos() - Listar productos
+✅ obtenerCategorias() - Listar categorías
+✅ obtenerLogs() - Ver auditoría
+✅ registrarLog() - Registrar acciones
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE - SEGURIDAD:
+
+En PRODUCCIÓN necesitas:
+
+1. Hashing de contraseñas
+   └─ Implementar bcrypt o similar
+
+2. Backend seguro
+   └─ Validar datos en servidor, no en cliente
+
+3. RLS en Supabase
+   └─ Row Level Security para proteger datos
+
+4. Variables de entorno
+   └─ No hardcodear credenciales
+
+5. HTTPS
+   └─ Obligatorio en producción
+
+POR AHORA: Está bien para desarrollo/pruebas
+
+═══════════════════════════════════════════════════════════════
+
+🎯 PRÓXIMO PASO:
+
+Después de verificar que todo funciona, puedes:
+
+1. Migrar otros módulos (inventario.html, movimientos.html, etc)
+2. Implementar hashing de contraseñas
+3. Configurar RLS en Supabase
+4. Crear un backend para validación
+
+¿Necesitas ayuda con algo?
+
+═══════════════════════════════════════════════════════════════
+
+📞 CONTACTO SUPABASE:
+
+Dashboard: https://supabase.com/dashboard
+Documentación: https://supabase.com/docs
+Consola local: Abre DevTools (F12) en tu navegador
+
+═══════════════════════════════════════════════════════════════
+
+¡Ahora estás listo para usar Supabase! 🚀

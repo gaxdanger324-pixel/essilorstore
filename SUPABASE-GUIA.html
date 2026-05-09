@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integración Supabase - EssilorStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        p, li {
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: #555;
+        }
+        ol, ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 10px 10px 10px 0;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .credentials {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 6px;
+            border: 2px solid #667eea;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 20%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Guía de Integración Supabase - EssilorStore</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%;"></div>
+        </div>
+
+        <div class="success">
+            ✅ <strong>¡Configuración lista!</strong> Sigue estos pasos para activar Supabase completamente en tu proyecto.
+        </div>
+
+        <!-- PASO 1: CREDENCIALES -->
+        <div class="step">
+            <h2>📋 Paso 1: Tus Credenciales Supabase</h2>
+            <p>Aquí están tus credenciales de conexión:</p>
+            <table>
+                <tr>
+                    <td><strong>URL:</strong></td>
+                    <td><code>https://ktunillaqymhehshyidh.supabase.co</code></td>
+                </tr>
+                <tr>
+                    <td><strong>API Key (Anon):</strong></td>
+                    <td><code>sb_publishable_8zzDltWOt8U05Qwpxv0oRA_inrCwjkB</code></td>
+                </tr>
+            </table>
+            <div class="warning">
+                ⚠️ <strong>Seguridad:</strong> Estas credenciales están expuestas en el cliente. Para producción:
+                <ul>
+                    <li>Implementar un backend seguro</li>
+                    <li>Usar variables de entorno (.env)</li>
+                    <li>Implementar Row Level Security (RLS) en Supabase</li>
+                    <li>Validar siempre en el servidor</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PASO 2: CREAR TABLAS -->
+        <div class="step">
+            <h2>🗄️ Paso 2: Crear Tablas en Supabase</h2>
+            <p><strong>Instrucciones:</strong></p>
+            <ol>
+                <li>Ve a <strong>Supabase Dashboard</strong> → tu proyecto</li>
+                <li>Abre la consola SQL: <strong>SQL Editor</strong> en el lado izquierdo</li>
+                <li>Copia todo el contenido del archivo <code>supabase-setup.sql</code></li>
+                <li>Pégalo en la consola y haz clic en <strong>"Run"</strong></li>
+                <li>Espera a que termine. ¡Deberías ver todas las tablas creadas!</li>
+            </ol>
+            
+            <div class="success">
+                ✅ Se crearán automáticamente:
+                <ul>
+                    <li><strong>usuarios</strong> - Gestión de usuarios con roles</li>
+                    <li><strong>categorias</strong> - Categorías de productos</li>
+                    <li><strong>productos</strong> - Inventario de productos</li>
+                    <li><strong>movimientos</strong> - Historial de entrada/salida</li>
+                    <li><strong>costos</strong> - Información de costos</li>
+                    <li><strong>logs</strong> - Registro de todas las actividades</li>
+                    <li><strong>backups</strong> - Historial de backups</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PASO 3: CREAR ADMIN -->
+        <div class="step">
+            <h2>👤 Paso 3: Crear Usuario Admin de Prueba</h2>
+            <p>En la consola SQL, ejecuta este comando para crear el usuario admin:</p>
+            <div class="code-block">
+INSERT INTO usuarios (usuario, nombre, correo, contrasena, rol)
+VALUES ('admin', 'Administrador', 'admin@essilorstore.com', 'admin123', 'admin')
+ON CONFLICT (usuario) DO NOTHING;
+            </div>
+            <p><strong>Credenciales de prueba:</strong></p>
+            <table>
+                <tr>
+                    <td><strong>Usuario:</strong></td>
+                    <td><code>admin</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Contraseña:</strong></td>
+                    <td><code>admin123</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Rol:</strong></td>
+                    <td><code>admin</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PASO 4: ARCHIVOS DEL PROYECTO -->
+        <div class="step">
+            <h2>📁 Paso 4: Archivos del Proyecto Actualizados</h2>
+            <p>Los siguientes archivos han sido creados/actualizados:</p>
+            <table>
+                <tr>
+                    <th>Archivo</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+                <tr>
+                    <td><code>supabase-config.js</code></td>
+                    <td>Funciones helper para Supabase</td>
+                    <td>✅ Creado</td>
+                </tr>
+                <tr>
+                    <td><code>supabase-setup.sql</code></td>
+                    <td>Script SQL para crear tablas</td>
+                    <td>✅ Creado</td>
+                </tr>
+                <tr>
+                    <td><code>login.html</code></td>
+                    <td>Login actualizado con Supabase</td>
+                    <td>✅ Actualizado</td>
+                </tr>
+                <tr>
+                    <td><code>SUPABASE-GUIA.html</code></td>
+                    <td>Esta guía (referencia)</td>
+                    <td>✅ Creada</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- PASO 5: PROBAR -->
+        <div class="step">
+            <h2>🧪 Paso 5: Probar la Conexión</h2>
+            <ol>
+                <li>Abre <strong>login.html</strong> en tu navegador</li>
+                <li>Intenta iniciar sesión con:
+                    <ul>
+                        <li>Usuario: <code>admin</code></li>
+                        <li>Contraseña: <code>admin123</code></li>
+                    </ul>
+                </li>
+                <li>Si todo funciona, ¡serás redirigido al panel admin!</li>
+                <li>Verifica que se registren logs en Supabase</li>
+            </ol>
+            <div class="success">
+                ✅ Si ves el panel admin, ¡la integración funciona correctamente!
+            </div>
+        </div>
+
+        <!-- PRÓXIMOS PASOS -->
+        <div class="step">
+            <h2>🎯 Próximos Pasos</h2>
+            <p>Para completar la integración:</p>
+            <ol>
+                <li><strong>Actualizar registro.html</strong> - Para registrar usuarios en Supabase</li>
+                <li><strong>Migrar inventario.html</strong> - Para cargar productos desde Supabase</li>
+                <li><strong>Migrar movimientos.html</strong> - Para guardar movimientos en BD</li>
+                <li><strong>Migrar categorias.html</strong> - Para gestionar categorías en BD</li>
+                <li><strong>Migrar costos.html</strong> - Para guardar costos en BD</li>
+                <li><strong>Hashing de contraseñas</strong> - Implementar bcrypt</li>
+                <li><strong>Row Level Security (RLS)</strong> - Proteger datos en Supabase</li>
+                <li><strong>Validación de servidor</strong> - Backend con Node.js/Python</li>
+            </ol>
+        </div>
+
+        <!-- ESTRUCTURA DE DATOS -->
+        <div class="step">
+            <h2>📊 Estructura de Datos (Tablas)</h2>
+            
+            <h3 style="margin-top: 20px; color: #667eea;">Tabla: usuarios</h3>
+            <div class="code-block">
+{
+  id: número (PK),
+  usuario: string (UNIQUE),
+  nombre: string,
+  correo: string (UNIQUE),
+  contrasena: string,
+  rol: 'admin' | 'usuario',
+  activo: boolean,
+  ultimo_login: timestamp,
+  created_at: timestamp,
+  updated_at: timestamp
+}
+            </div>
+
+            <h3 style="margin-top: 20px; color: #667eea;">Tabla: productos</h3>
+            <div class="code-block">
+{
+  id: número (PK),
+  nombre: string,
+  sku: string (UNIQUE),
+  categoria_id: número (FK),
+  precio: decimal,
+  stock: número,
+  descripcion: string,
+  proveedor: string,
+  codigo_barras: string,
+  activo: boolean,
+  created_at: timestamp
+}
+            </div>
+
+            <h3 style="margin-top: 20px; color: #667eea;">Tabla: movimientos</h3>
+            <div class="code-block">
+{
+  id: número (PK),
+  producto_id: número (FK),
+  usuario_id: número (FK),
+  tipo: 'entrada' | 'salida' | 'ajuste' | 'devolucion',
+  cantidad: número,
+  motivo: string,
+  stock_anterior: número,
+  stock_nuevo: número,
+  created_at: timestamp
+}
+            </div>
+
+            <h3 style="margin-top: 20px; color: #667eea;">Tabla: logs</h3>
+            <div class="code-block">
+{
+  id: número (PK),
+  usuario_id: número (FK),
+  tipo: string,
+  evento: string,
+  descripcion: string,
+  tabla_afectada: string,
+  registro_id: número,
+  ip_address: string,
+  user_agent: string,
+  created_at: timestamp
+}
+            </div>
+        </div>
+
+        <!-- FUNCIONES DISPONIBLES -->
+        <div class="step">
+            <h2>🔧 Funciones Disponibles (supabase-config.js)</h2>
+            
+            <h3 style="margin-top: 20px; color: #667eea;">Funciones de Query</h3>
+            <div class="code-block">
+// SELECT
+await supabaseSelect(tabla, opciones);
+
+// INSERT
+await supabaseInsert(tabla, datos);
+
+// UPDATE
+await supabaseUpdate(tabla, id, datos);
+
+// DELETE
+await supabaseDelete(tabla, id);
+            </div>
+
+            <h3 style="margin-top: 20px; color: #667eea;">Funciones de Negocio</h3>
+            <div class="code-block">
+// Búsqueda de usuario
+const usuario = await buscarUsuarioPorCredenciales(usuario, contrasena);
+
+// Crear usuario
+await crearUsuario({ usuario, nombre, correo, contrasena, rol });
+
+// Registrar log
+await registrarLog(usuario_id, tipo, evento, descripcion);
+
+// Obtener usuarios
+const usuarios = await obtenerUsuarios();
+
+// Obtener productos
+const productos = await obtenerProductos();
+
+// Obtener categorías
+const categorias = await obtenerCategorias();
+
+// Obtener logs
+const logs = await obtenerLogs({ tipo, usuario_id, limite });
+            </div>
+        </div>
+
+        <!-- TROUBLESHOOTING -->
+        <div class="step">
+            <h2>❓ Solución de Problemas</h2>
+            
+            <h3 style="color: #764ba2;">Error: "CORS policy"</h3>
+            <p>Solución: Asegúrate de que Supabase esté configurado para aceptar tu dominio. En Supabase Dashboard → Auth → URL Configuration.</p>
+
+            <h3 style="color: #764ba2;">Error: "401 Unauthorized"</h3>
+            <p>Solución: Verifica que la API Key sea correcta. Debe empezar con <code>sb_publishable_</code></p>
+
+            <h3 style="color: #764ba2;">Error: "usuario o contraseña incorrectos"</h3>
+            <p>Solución: Verifica en Supabase que el usuario esté en la tabla con exactamente esos valores. Recuerda que SQL es case-sensitive.</p>
+
+            <h3 style="color: #764ba2;">No se registran logs</h3>
+            <p>Solución: Verifica que la tabla 'logs' exista y que el usuario_id sea válido.</p>
+        </div>
+
+        <!-- SEGURIDAD -->
+        <div class="error">
+            <h2 style="color: #721c24; margin-top: 0;">⚠️ IMPORTANTE: Consideraciones de Seguridad</h2>
+            <ul>
+                <li><strong>Las credenciales están expuestas en el cliente.</strong> Para producción, necesitas un backend.</li>
+                <li><strong>Las contraseñas NO están hasheadas.</strong> Implementa bcrypt/argon2 en el servidor.</li>
+                <li><strong>Sin validación de servidor.</strong> Siempre valida en el backend.</li>
+                <li><strong>Sin HTTPS.</strong> Usa HTTPS en producción.</li>
+                <li><strong>Sin RLS configurado.</strong> Configura Row Level Security en Supabase.</li>
+                <li><strong>Sin 2FA.</strong> Considera agregar autenticación de dos factores.</li>
+            </ul>
+        </div>
+
+        <br>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="btn">← Volver al inicio</a>
+            <a href="login.html" class="btn">Ir a Login</a>
+            <a href="admin.html" class="btn">Ir a Admin</a>
+        </div>
+    </div>
+
+    <script>
+        // Log para verificar que la página se cargó
+        console.log('📋 Guía de Supabase cargada correctamente');
+    </script>
+</body>
+</html>

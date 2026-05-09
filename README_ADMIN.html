@@ -1,0 +1,208 @@
+<!-- Usuario de prueba - Ejecuta esto en la consola del navegador para crear un admin -->
+<script>
+// SOLO PARA PRUEBA: Copia esto en la consola del navegador (F12 > Console)
+// Esto creará un usuario admin de prueba
+
+const usuarioPrueba = {
+  id: 'user_admin_001',
+  nombre: 'Administrador',
+  usuario: 'admin',
+  correo: 'admin@essilor.com',
+  contrasena: 'admin123',
+  rol: 'admin',
+  fechaRegistro: new Date().toISOString(),
+  ultimoLogin: null
+};
+
+const usuarios = JSON.parse(localStorage.getItem('essilorUsers') || '[]');
+const yaExiste = usuarios.find(u => u.usuario === 'admin');
+
+if (!yaExiste) {
+  usuarios.push(usuarioPrueba);
+  localStorage.setItem('essilorUsers', JSON.stringify(usuarios));
+  console.log('✅ Usuario admin creado correctamente');
+  console.log('Usuario: admin');
+  console.log('Contraseña: admin123');
+  console.log('Rol: Administrador');
+} else {
+  console.log('⚠️ El usuario admin ya existe');
+}
+</script>
+
+<!-- 
+
+INSTRUCCIONES DE USO - SISTEMA DE ADMINISTRACIÓN ESSILOR STORE
+
+═══════════════════════════════════════════════════════════════════
+
+1. USUARIOS DE PRUEBA
+───────────────────
+
+Para crear un usuario admin de prueba, abre la consola (F12) y ejecuta:
+
+const usuarioPrueba = {
+  id: 'user_admin_001',
+  nombre: 'Administrador',
+  usuario: 'admin',
+  correo: 'admin@essilor.com',
+  contrasena: 'admin123',
+  rol: 'admin',
+  fechaRegistro: new Date().toISOString(),
+  ultimoLogin: null
+};
+
+const usuarios = JSON.parse(localStorage.getItem('essilorUsers') || '[]');
+usuarios.push(usuarioPrueba);
+localStorage.setItem('essilorUsers', JSON.stringify(usuarios));
+
+Luego ve a login.html e ingresa:
+  Usuario: admin
+  Contraseña: admin123
+
+═══════════════════════════════════════════════════════════════════
+
+2. FUNCIONALIDADES NUEVAS
+─────────────────────────
+
+✅ PANEL DE ADMINISTRADOR (admin.html)
+   - Dashboard con estadísticas en tiempo real
+   - Gestión completa de usuarios
+   - Asignación de roles (admin/usuario)
+   - Visualización y filtrado de logs
+   - Sistema de backup y restauración
+
+✅ SISTEMA DE ROLES
+   - Admin: Acceso completo + panel de administración
+   - Usuario: Acceso solo a módulos de inventario
+
+✅ AUTENTICACIÓN MEJORADA
+   - Verificación de sesión en todas las páginas
+   - Logout seguro que limpian la sesión
+   - Información del usuario conectado visible en el sidebar
+   - Redireccionamiento automático según rol (admin → admin.html, usuario → inventario.html)
+
+✅ LOGS DE ACTIVIDAD COMPLETOS
+   - Login/logout
+   - Creación, edición, eliminación de usuarios
+   - Cambios de roles
+   - Acceso a módulos
+   - Creación, edición, eliminación de productos
+   - Movimientos de inventario
+   - Categorías
+   - Backups y restauraciones
+
+✅ BACKUP Y RESTAURACIÓN
+   - Descarga de datos completos del sistema
+   - Restauración desde archivo .json
+   - Historial de backups realizados
+
+═══════════════════════════════════════════════════════════════════
+
+3. ESTRUCTURA DE ARCHIVOS NUEVOS
+──────────────────────────────────
+
+admin.html                - Panel de administración completo
+estilosadmin.css          - Estilos modernos para el admin panel
+
+ARCHIVOS MODIFICADOS:
+- login.html              - Agregada lógica de autenticación con roles
+- registro.html           - Usuarios se crean con rol "usuario" por defecto
+- inventario.html         - Protección de rutas + logs + info de usuario
+- movimientos.html        - Protección de rutas + logs + info de usuario
+- categorias.html         - Protección de rutas + logs + info de usuario
+- costos.html             - Protección de rutas + logs + info de usuario
+
+═══════════════════════════════════════════════════════════════════
+
+4. FLUJO DE LA APLICACIÓN
+──────────────────────────
+
+1. Usuario abre login.html
+   ↓
+2. Ingresa credenciales
+   ↓
+3. Sistema verifica en localStorage
+   ↓
+4a. Si es ADMIN → Redirige a admin.html
+4b. Si es USUARIO → Redirige a inventario.html
+   ↓
+5. Todas las páginas verifican autenticación
+   Si NO está autenticado → Redirige a login.html
+
+═══════════════════════════════════════════════════════════════════
+
+5. DATOS EN LOCALSTORAGE
+────────────────────────
+
+essilorUsers:      Array de usuarios (con roles)
+essilorSesion:     Objeto con datos de usuario conectado
+essilorLogs:       Array de logs de actividad
+productos:         Array de productos
+movimientos:       Array de movimientos
+categorias:        Array de categorías
+essilorBackups:    Historial de backups
+
+═══════════════════════════════════════════════════════════════════
+
+6. CARACTERÍSTICAS DEL PANEL ADMIN
+─────────────────────────────────
+
+DASHBOARD:
+  - Estadísticas: Usuarios, Admins, Eventos, Productos
+  - Actividad reciente
+  - Acciones rápidas
+
+GESTIÓN DE USUARIOS:
+  - Ver todos los usuarios registrados
+  - Crear nuevos usuarios
+  - Editar información de usuarios
+  - Ver detalles completos
+  - Cambiar roles (admin ↔ usuario)
+  - Eliminar usuarios (con confirmación)
+  - Búsqueda y filtrado
+
+LOGS DE ACTIVIDAD:
+  - Filtrar por tipo de evento
+  - Buscar por usuario
+  - Ver descripción completa de acciones
+  - Exportar logs a JSON
+
+BACKUP:
+  - Descargar backup completo del sistema
+  - Restaurar desde archivo
+  - Historial de backups realizados
+  - Limpiar logs antiguos
+
+═══════════════════════════════════════════════════════════════════
+
+7. SEGURIDAD
+──────────
+
+⚠️ IMPORTANTE: Este sistema usa localStorage (NO es seguro para producción)
+Para producción, implementar:
+  - Backend con base de datos
+  - Hashing de contraseñas (bcrypt)
+  - JWT o sesiones seguras
+  - HTTPS
+  - Rate limiting
+  - Validación servidor-side
+
+═══════════════════════════════════════════════════════════════════
+
+8. MEJORAS FUTURAS SUGERIDAS
+────────────────────────────
+
+□ Recuperación de contraseña
+□ 2FA (autenticación de dos factores)
+□ Perfiles de usuario personalizables
+□ Auditoría detallada por usuario
+□ Reportes generados automáticamente
+□ Notificaciones en tiempo real
+□ Dark mode
+□ Sincronización con base de datos
+□ API REST para mobile app
+□ Integración con sistemas externos
+
+═══════════════════════════════════════════════════════════════════
+
+-->

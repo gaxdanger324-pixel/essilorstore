@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EssilorStore — Inventario</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilosinventario.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <img src="img/logoluxo.png" alt="Logo" onerror="this.parentElement.textContent='📦'">
+    </div>
+    <span class="brand-name">EssilorStore</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Menú</div>
+    <ul>
+      <li>
+        <a href="inventario.html" class="nav-item active">
+          <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM4 5h16a1 1 0 0 0 0-2H4a1 1 0 0 0 0 2z"/></svg>
+          Productos
+        </a>
+      </li>
+      <li>
+        <a href="movimientos.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M17 4l4 4-4 4M3 12h18M7 20l-4-4 4-4"/></svg>
+          Movimientos
+        </a>
+      </li>
+      <li>
+        <a href="categorias.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h6"/></svg>
+          Categorías
+        </a>
+      </li>
+      <li>
+        <a href="costos.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14.93V18h-2v-1.07A4 4 0 0 1 8 13h2a2 2 0 0 0 4 0c0-1.1-.9-2-2-2a4 4 0 0 1 0-8V2h2v1.07A4 4 0 0 1 16 7h-2a2 2 0 0 0-4 0c0 1.1.9 2 2 2a4 4 0 0 1 1 7.93z"/></svg>
+          Costos
+        </a>
+      </li>
+    </ul>
+    <div class="nav-label" id="navAdminLabel" style="display:none">Administración</div>
+    <ul id="navAdminItems" style="display:none">
+      <li>
+        <a href="admin.html" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M3 13h2v8H3zm4-8h2v16H7zm4-2h2v18h-2zm4 4h2v14h-2zm4-2h2v16h-2z"/></svg>
+          Panel Admin
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info" id="userInfo" style="padding:10px;font-size:12px;border-bottom:1px solid #e5e7eb;margin-bottom:10px;display:none;">
+      <div style="font-weight:600;">Conectado como:</div>
+      <div id="userNameDisplay" style="color:#2563eb;">-</div>
+    </div>
+    <a href="#" class="logout-btn" id="btnLogout">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Cerrar sesión
+    </a>
+  </div>
+</aside>
+
+<!-- TOGGLE MOBILE -->
+<button class="sidebar-toggle" id="sidebarToggle">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="breadcrumb">
+      <span>Sistema</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="active">Inventario</span>
+    </div>
+    <button class="btn-primary" id="btnNuevoProducto">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+      Nuevo Producto
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card" style="--accent-c:#2563eb">
+      <div class="stat-icon" style="background:rgba(37,99,235,0.12)">
+        <svg viewBox="0 0 24 24" style="stroke:#2563eb"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM4 5h16a1 1 0 0 0 0-2H4a1 1 0 0 0 0 2z"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Total Productos</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-sub">en inventario</div>
+      </div>
+    </div>
+    <div class="stat-card" style="--accent-c:#10b981">
+      <div class="stat-icon" style="background:rgba(16,185,129,0.12)">
+        <svg viewBox="0 0 24 24" style="stroke:#10b981"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 14.93V18h-2v-1.07A4 4 0 0 1 8 13h2a2 2 0 0 0 4 0c0-1.1-.9-2-2-2a4 4 0 0 1 0-8V2h2v1.07A4 4 0 0 1 16 7h-2a2 2 0 0 0-4 0c0 1.1.9 2 2 2a4 4 0 0 1 1 7.93z"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Valor Inventario</div>
+        <div class="stat-value" id="statValor">$0</div>
+        <div class="stat-sub">valor total</div>
+      </div>
+    </div>
+    <div class="stat-card" style="--accent-c:#f59e0b">
+      <div class="stat-icon" style="background:rgba(245,158,11,0.12)">
+        <svg viewBox="0 0 24 24" style="stroke:#f59e0b"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Stock Bajo</div>
+        <div class="stat-value" id="statBajo">0</div>
+        <div class="stat-sub">requieren atención</div>
+      </div>
+    </div>
+    <div class="stat-card" style="--accent-c:#8b5cf6">
+      <div class="stat-icon" style="background:rgba(139,92,246,0.12)">
+        <svg viewBox="0 0 24 24" style="stroke:#8b5cf6"><path d="M4 6h16M4 10h16M4 14h10M4 18h6"/></svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Categorías</div>
+        <div class="stat-value" id="statCat">0</div>
+        <div class="stat-sub">registradas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="section-card">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Productos</h2>
+        <p class="section-sub">Gestiona tu inventario de productos</p>
+      </div>
+      <div class="table-actions">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Buscar..." class="search-input">
+        </div>
+        <select class="filter-select" id="filterCat">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="tablaProductos">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Código</th>
+            <th>Categoría</th>
+            <th>Stock</th>
+            <th>Precio</th>
+            <th>Valor Total</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyProductos">
+          <tr id="emptyRow">
+            <td colspan="7">
+              <div class="empty-state">
+                <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+                <p>No hay productos registrados</p>
+                <span>Agrega tu primer producto con el botón de arriba</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Agregar Producto</h3>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Nombre del producto</label>
+          <input type="text" id="fNombre" class="form-input" placeholder="Ej: Lente progresivo Varilux">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Código</label>
+          <input type="text" id="fCodigo" class="form-input" placeholder="Ej: LEN-001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <input type="text" id="fCategoria" class="form-input" placeholder="Ej: Lentes">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stock inicial</label>
+          <input type="number" id="fStock" class="form-input" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio unitario ($)</label>
+          <input type="number" id="fPrecio" class="form-input" placeholder="0.00" min="0" step="0.01">
+        </div>
+      </div>
+      <div class="alert-box error" id="formError">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/></svg>
+        <span id="formErrorMsg">Completa todos los campos.</span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="btnCancelar">Cancelar</button>
+        <button class="btn-primary" id="btnGuardar">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ════════════════ PROTECCIÓN DE RUTAS ════════════════
+function verificarAutenticacion() {
+  const sesion = JSON.parse(localStorage.getItem('essilorSesion') || 'null');
+  if (!sesion) {
+    window.location.href = 'login.html';
+    return null;
+  }
+  return sesion;
+}
+
+const sesionActual = verificarAutenticacion();
+
+// Mostrar info de usuario
+document.getElementById('userNameDisplay').textContent = sesionActual.nombre || sesionActual.usuario;
+document.getElementById('userInfo').style.display = 'block';
+
+// Mostrar opción de admin si es admin
+if (sesionActual.rol === 'admin') {
+  document.getElementById('navAdminLabel').style.display = 'block';
+  document.getElementById('navAdminItems').style.display = 'block';
+}
+
+// Logout
+document.getElementById('btnLogout').addEventListener('click', (e) => {
+  e.preventDefault();
+  registrarLog('logout', sesionActual.usuario, 'Usuario cerró sesión');
+  localStorage.removeItem('essilorSesion');
+  window.location.href = 'login.html';
+});
+
+// ════════════════ SISTEMA DE LOGS ════════════════
+function registrarLog(evento, usuario, descripcion, tipo = 'producto') {
+  const logs = JSON.parse(localStorage.getItem('essilorLogs') || '[]');
+  logs.unshift({
+    id: 'log_' + Date.now(),
+    timestamp: new Date().toISOString(),
+    usuario: usuario,
+    tipo: tipo,
+    evento: evento,
+    descripcion: descripcion,
+    ip: 'local'
+  });
+  localStorage.setItem('essilorLogs', JSON.stringify(logs));
+}
+
+// ════════════════ GESTIÓN DE PRODUCTOS ════════════════
+let productos = JSON.parse(localStorage.getItem('productos') || '[]');
+let editando = null;
+
+// Sidebar mobile
+const sidebar = document.getElementById('sidebar');
+document.getElementById('sidebarToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+document.addEventListener('click', e => {
+  if (!sidebar.contains(e.target) && !document.getElementById('sidebarToggle').contains(e.target))
+    sidebar.classList.remove('open');
+});
+
+// Modal
+const overlay = document.getElementById('modalOverlay');
+function abrirModal(modo, prod) {
+  editando = null;
+  document.getElementById('modalTitle').textContent = 'Agregar Producto';
+  limpiarForm();
+  if (modo === 'editar' && prod) {
+    editando = prod.id;
+    document.getElementById('modalTitle').textContent = 'Editar Producto';
+    document.getElementById('fNombre').value    = prod.nombre;
+    document.getElementById('fCodigo').value    = prod.codigo;
+    document.getElementById('fCategoria').value = prod.categoria;
+    document.getElementById('fStock').value     = prod.stock;
+    document.getElementById('fPrecio').value    = prod.precio;
+  }
+  overlay.classList.add('open');
+  document.getElementById('fNombre').focus();
+}
+function cerrarModal() { overlay.classList.remove('open'); limpiarForm(); editando = null; }
+function limpiarForm() {
+  ['fNombre','fCodigo','fCategoria','fStock','fPrecio'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('formError').classList.remove('show');
+}
+
+document.getElementById('btnNuevoProducto').addEventListener('click', () => abrirModal('nuevo'));
+document.getElementById('modalClose').addEventListener('click', cerrarModal);
+document.getElementById('btnCancelar').addEventListener('click', cerrarModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) cerrarModal(); });
+
+// Guardar
+document.getElementById('btnGuardar').addEventListener('click', () => {
+  const nombre    = document.getElementById('fNombre').value.trim();
+  const codigo    = document.getElementById('fCodigo').value.trim();
+  const categoria = document.getElementById('fCategoria').value.trim();
+  const stock     = parseInt(document.getElementById('fStock').value);
+  const precio    = parseFloat(document.getElementById('fPrecio').value);
+  const errEl     = document.getElementById('formError');
+
+  if (!nombre || !codigo || !categoria || isNaN(stock) || isNaN(precio) || stock < 0 || precio < 0) {
+    document.getElementById('formErrorMsg').textContent = 'Completa todos los campos correctamente.';
+    errEl.classList.add('show'); return;
+  }
+  if (editando) {
+    const idx = productos.findIndex(p => p.id === editando);
+    if (idx !== -1) {
+      productos[idx] = { ...productos[idx], nombre, codigo, categoria, stock, precio };
+      registrarLog('producto_actualizado', sesionActual.usuario, `Producto "${nombre}" actualizado`);
+    }
+  } else {
+    productos.push({ id: Date.now(), nombre, codigo, categoria, stock, precio });
+    registrarLog('producto_creado', sesionActual.usuario, `Nuevo producto: ${nombre}`);
+  }
+  guardarLocal(); cerrarModal(); renderTabla(); actualizarStats();
+});
+
+// Render tabla
+function renderTabla(filtro='', catFiltro='') {
+  const tbody = document.getElementById('tbodyProductos');
+  const emptyRow = document.getElementById('emptyRow');
+  let lista = productos;
+  if (filtro) { const q = filtro.toLowerCase(); lista = lista.filter(p => p.nombre.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q) || p.categoria.toLowerCase().includes(q)); }
+  if (catFiltro) lista = lista.filter(p => p.categoria === catFiltro);
+  Array.from(tbody.querySelectorAll('tr:not(#emptyRow)')).forEach(r => r.remove());
+  emptyRow.style.display = lista.length ? 'none' : '';
+  lista.forEach(p => {
+    const valorTotal = (p.stock * p.precio).toLocaleString('es-CO', { style:'currency', currency:'COP', minimumFractionDigits:0 });
+    const precioFmt  = p.precio.toLocaleString('es-CO', { style:'currency', currency:'COP', minimumFractionDigits:0 });
+    let badgeClass = p.stock === 0 ? 'badge-empty' : p.stock <= 5 ? 'badge-low' : 'badge-ok';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="product-name">${esc(p.nombre)}</div></td>
+      <td><span class="product-code">${esc(p.codigo)}</span></td>
+      <td><span class="cat-chip">${esc(p.categoria)}</span></td>
+      <td><span class="badge ${badgeClass}">${p.stock}</span></td>
+      <td>${precioFmt}</td>
+      <td>${valorTotal}</td>
+      <td>
+        <div class="action-btns">
+          <button class="action-btn edit" data-id="${p.id}" title="Editar">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5m-1.414-9.414a2 2 0 1 1 2.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          <button class="action-btn del" data-id="${p.id}" title="Eliminar">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('.action-btn.edit').forEach(btn => btn.addEventListener('click', () => {
+    const prod = productos.find(p => p.id === +btn.dataset.id);
+    if (prod) abrirModal('editar', prod);
+  }));
+  tbody.querySelectorAll('.action-btn.del').forEach(btn => btn.addEventListener('click', () => {
+    if (confirm('¿Eliminar este producto?')) {
+      const prod = productos.find(p => p.id === +btn.dataset.id);
+      productos = productos.filter(p => p.id !== +btn.dataset.id);
+      registrarLog('producto_eliminado', sesionActual.usuario, `Producto eliminado: ${prod?.nombre}`);
+      guardarLocal(); renderTabla(document.getElementById('searchInput').value, document.getElementById('filterCat').value);
+      actualizarStats(); actualizarFiltrosCat();
+    }
+  }));
+}
+
+function actualizarStats() {
+  document.getElementById('statTotal').textContent = productos.length;
+  const valor = productos.reduce((s, p) => s + p.stock * p.precio, 0);
+  document.getElementById('statValor').textContent = valor.toLocaleString('es-CO', { style:'currency', currency:'COP', minimumFractionDigits:0 });
+  document.getElementById('statBajo').textContent = productos.filter(p => p.stock <= 5).length;
+  document.getElementById('statCat').textContent = new Set(productos.map(p => p.categoria)).size;
+}
+
+function actualizarFiltrosCat() {
+  const sel = document.getElementById('filterCat');
+  const actual = sel.value;
+  const cats = [...new Set(productos.map(p => p.categoria))].sort();
+  sel.innerHTML = '<option value="">Todas las categorías</option>';
+  cats.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; if (c === actual) o.selected = true; sel.appendChild(o); });
+}
+
+function guardarLocal() { localStorage.setItem('productos', JSON.stringify(productos)); actualizarFiltrosCat(); }
+
+function esc(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+document.getElementById('searchInput').addEventListener('input', function() { renderTabla(this.value, document.getElementById('filterCat').value); });
+document.getElementById('filterCat').addEventListener('change', function() { renderTabla(document.getElementById('searchInput').value, this.value); });
+
+// Registrar acceso a la página
+registrarLog('acceso_inventario', sesionActual.usuario, 'Accedió al módulo de inventario');
+
+renderTabla(); actualizarStats(); actualizarFiltrosCat();
+</script>
+
+</body>
+</html>

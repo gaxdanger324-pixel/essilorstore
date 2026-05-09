@@ -1,0 +1,207 @@
+✅ CHECKLIST DE VERIFICACIÓN - INTEGRACIÓN SUPABASE
+═══════════════════════════════════════════════════════════════════════════
+
+Usa esta lista para verificar que todo está en su lugar.
+
+═══════════════════════════════════════════════════════════════════════════
+📁 ARCHIVOS CREADOS
+═══════════════════════════════════════════════════════════════════════════
+
+Los siguientes archivos DEBEN estar en tu carpeta EssilorStore:
+
+Nuevos archivos:
+  ☐ supabase-config.js        (Biblioteca helper)
+  ☐ supabase-setup.sql        (Script SQL)
+  ☐ SUPABASE-GUIA.html        (Guía interactiva)
+  ☐ SUPABASE-RESUMEN.txt      (Referencia técnica)
+  ☐ PROXIMOS-PASOS.txt        (Instrucciones paso a paso)
+  ☐ SUPABASE-STATUS.txt       (Estado final)
+
+Archivos actualizados:
+  ☐ login.html                (Ahora usa Supabase)
+  ☐ registro.html             (Ahora usa Supabase)
+
+═══════════════════════════════════════════════════════════════════════════
+🔐 CREDENCIALES
+═══════════════════════════════════════════════════════════════════════════
+
+Verifica que estén en supabase-config.js:
+
+  ☐ SUPABASE_URL = 'https://ktunillaqymhehshyidh.supabase.co'
+  ☐ SUPABASE_KEY = 'sb_publishable_8zzDltWOt8U05Qwpxv0oRA_inrCwjkB'
+
+═══════════════════════════════════════════════════════════════════════════
+🔧 VERIFICACIÓN TÉCNICA
+═══════════════════════════════════════════════════════════════════════════
+
+Verifica que supabase-config.js contenga:
+
+FUNCIONES CRUD:
+  ☐ supabaseSelect()
+  ☐ supabaseInsert()
+  ☐ supabaseUpdate()
+  ☐ supabaseDelete()
+
+FUNCIONES DE USUARIO:
+  ☐ buscarUsuarioPorCredenciales()
+  ☐ crearUsuario()
+  ☐ usuarioExiste()
+  ☐ emailExiste()
+  ☐ obtenerUsuarios()
+
+FUNCIONES DE DATOS:
+  ☐ obtenerProductos()
+  ☐ obtenerCategorias()
+  ☐ obtenerLogs()
+  ☐ registrarLog()
+
+Verifica que login.html contenga:
+  ☐ <script src="supabase-config.js"></script>
+  ☐ async function iniciarSesion()
+  ☐ await buscarUsuarioPorCredenciales()
+  ☐ await registrarLog()
+
+Verifica que registro.html contenga:
+  ☐ <script src="supabase-config.js"></script>
+  ☐ async function registrarUsuario()
+  ☐ await crearUsuario()
+  ☐ await registrarLog()
+
+═══════════════════════════════════════════════════════════════════════════
+📊 SCRIPT SQL
+═══════════════════════════════════════════════════════════════════════════
+
+Verifica que supabase-setup.sql contenga:
+
+Tablas:
+  ☐ CREATE TABLE usuarios
+  ☐ CREATE TABLE categorias
+  ☐ CREATE TABLE productos
+  ☐ CREATE TABLE movimientos
+  ☐ CREATE TABLE costos
+  ☐ CREATE TABLE logs
+  ☐ CREATE TABLE backups
+
+Índices:
+  ☐ Índices en usuarios (usuario, correo, rol)
+  ☐ Índices en productos (sku, categoria_id)
+  ☐ Índices en movimientos (producto_id, usuario_id)
+  ☐ Índices en logs (usuario_id, tipo, created_at)
+
+RLS:
+  ☐ ALTER TABLE ... ENABLE ROW LEVEL SECURITY (7 veces)
+
+═══════════════════════════════════════════════════════════════════════════
+🚀 PRÓXIMOS PASOS (EN ORDEN)
+═══════════════════════════════════════════════════════════════════════════
+
+1️⃣  Ejecutar SQL en Supabase
+   ☐ Ir a: https://supabase.com/dashboard
+   ☐ Seleccionar proyecto: ktunillaqymhehshyidh
+   ☐ Abrir SQL Editor
+   ☐ Copiar contenido de: supabase-setup.sql
+   ☐ Pegar en editor
+   ☐ Haz clic en "RUN"
+   ☐ Esperar a que termine
+   ☐ Verificar que las 7 tablas se crearon
+
+2️⃣  Crear usuario admin
+   ☐ En SQL Editor, ejecutar:
+      INSERT INTO usuarios (usuario, nombre, correo, contrasena, rol)
+      VALUES ('admin', 'Administrador', 'admin@essilorstore.com', 'admin123', 'admin');
+   ☐ Verificar que se insertó correctamente
+
+3️⃣  Probar login
+   ☐ Abrir login.html en navegador
+   ☐ Ingresar usuario: admin
+   ☐ Ingresar contraseña: admin123
+   ☐ Haz clic en "Iniciar sesión"
+   ☐ Verificar que se abre admin.html
+   ☐ Abrir consola (F12) y verificar que no hay errores
+
+4️⃣  Probar registro
+   ☐ Abrir registro.html en navegador
+   ☐ Llenar formulario con datos válidos
+   ☐ Haz clic en "Crear cuenta"
+   ☐ Verificar que dice "Cuenta creada exitosamente"
+   ☐ Verificar que se redirige a login.html
+   ☐ Intentar iniciar sesión con la nueva cuenta
+
+═══════════════════════════════════════════════════════════════════════════
+✨ VERIFICACIÓN EN SUPABASE (Después de probar)
+═══════════════════════════════════════════════════════════════════════════
+
+Ve a Supabase Dashboard y verifica:
+
+Tabla usuarios:
+  ☐ Existe fila con usuario "admin"
+  ☐ Existe fila con nuevo usuario del registro
+
+Tabla logs:
+  ☐ Existen entradas de tipo "login_exitoso"
+  ☐ Existen entradas de tipo "usuario_registrado"
+
+Tabla movimientos / productos / categorias:
+  ☐ Las tablas existen (pueden estar vacías)
+
+═══════════════════════════════════════════════════════════════════════════
+❌ TROUBLESHOOTING - SI ALGO NO FUNCIONA
+═══════════════════════════════════════════════════════════════════════════
+
+Problema: "Error de conexión" en login
+Solución:
+  ☐ ¿Ejecutaste supabase-setup.sql? → VE A PASO 1
+  ☐ ¿Creaste usuario admin? → VE A PASO 2
+  ☐ ¿Estás conectado a internet? → Verifica conexión
+  ☐ Abre F12 → Consola y copia el error
+  ☐ Verifica que supabase-config.js esté en la misma carpeta
+
+Problema: "Usuario o contraseña incorrectos"
+Solución:
+  ☐ ¿Ejecutaste el INSERT del usuario admin? → VE A PASO 2
+  ☐ ¿Escribiste bien admin/admin123? → Verifica sin espacios
+  ☐ En Supabase, ve a tabla "usuarios" y verifica que exista "admin"
+
+Problema: "Ese usuario ya existe"
+Solución:
+  ☐ Es normal si ya existe
+  ☐ Usa otro nombre de usuario
+
+Problema: "Ese email ya está registrado"
+Solución:
+  ☐ Es normal si ya existe
+  ☐ Usa otro email
+
+Problema: "CORS policy"
+Solución:
+  ☐ En Supabase Dashboard
+  ☐ Ve a: Auth → URL Configuration
+  ☐ Agrega tu dominio (ej: http://localhost)
+
+═══════════════════════════════════════════════════════════════════════════
+📞 SI NECESITAS AYUDA
+═══════════════════════════════════════════════════════════════════════════
+
+Archivos con documentación:
+  • SUPABASE-GUIA.html     → Guía interactiva
+  • PROXIMOS-PASOS.txt     → Instrucciones detalladas
+  • SUPABASE-RESUMEN.txt   → Referencia técnica
+
+Consola del navegador (F12):
+  • Ver errores exactos
+  • Copiar mensajes para troubleshooting
+
+Supabase Documentation:
+  • https://supabase.com/docs
+
+═══════════════════════════════════════════════════════════════════════════
+✅ FINAL - ¿ESTÁ TODO EN ORDEN?
+═══════════════════════════════════════════════════════════════════════════
+
+Si marcaste TODOS los ☐, entonces:
+
+✅ Tu proyecto está completamente configurado
+✅ Puedes comenzar a probar
+✅ Los próximos pasos son en Supabase (4 pasos simples)
+
+═══════════════════════════════════════════════════════════════════════════

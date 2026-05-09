@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EssilorStore — Sistema de Inventario</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilosindex.css">
+</head>
+<body>
+
+<!-- CABECERA DE LA PÁGINA -->
+<header>
+  <!-- Logo de la empresa -->
+  <div class="logo">
+    <div class="logo-icon"><img src="img/logoluxo.png" alt="Logo EssilorStore" width="34" height="34" loading="lazy"></div>
+    EssilorStore
+  </div>
+  <!-- Botón hamburguesa para móviles -->
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <div class="header-right">
+    <!-- Navegación principal -->
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#ubicacion">Contacto</a></li>
+        <li><a href="vision-mision.html">Visión y misión</a></li>
+      </ul>
+    </nav>
+    <!-- Botón para iniciar sesión -->
+    <a class="login-btn" href="login.html">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15.626 11.769a6 6 0 1 0 -7.252 0 9.008 9.008 0 0 0 -5.374 8.231 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 9.008 9.008 0 0 0 -5.374-8.231zm-7.626-4.769a4 4 0 1 1 4 4 4 4 0 0 1 -4-4zm10 14h-12a1 1 0 0 1 -1-1 7 7 0 0 1 14 0 1 1 0 0 1 -1 1z"/></svg>
+      Iniciar sesión
+    </a>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Controla tu inventario sin esfuerzo</h1>
+    <p>Administra tu bodega de forma inteligente. Controla productos, salidas de mercancía y costos en tiempo real desde un solo lugar.</p>
+    <div class="hero-actions">
+      <a href="login.html" class="btn-primary">
+        Entrar al sistema
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <a href="#funciones" class="btn-ghost">Ver funciones</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num"><img src="img/precision.png" alt="Precisión del sistema" width="56" height="56" loading="lazy"></div>
+        <div class="stat-label">Precisión</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><img src="img/rapidez.png" alt="Rapidez del sistema" width="56" height="56" loading="lazy"></div>
+        <div class="stat-label">Rapidez</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><img src="img/disponibilidad.png" alt="Disponibilidad 24/7" width="56" height="56" loading="lazy"></div>
+        <div class="stat-label">Disponibilidad</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img src="img/logoluxo.png" alt="Logo EssilorStore" class="hero-logo">
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="features" id="funciones">
+  <div class="features-header">
+    <div class="section-label">Funcionalidades</div>
+    <h2 class="section-title">Todo lo que necesitas<br>en un solo sistema</h2>
+    <p class="section-sub">Herramientas diseñadas para que el control de tu bodega sea eficiente, preciso y sin complicaciones.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><img src="img/control de productos.png" alt=""></div>
+      <h3>Control de Inventario</h3>
+      <p>Registro completo y actualizado de todos los productos almacenados. Consultas rápidas, historial y categorización en tiempo real.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><img src="img/control de salidas.png" alt=""></div>
+      <h3>Control de Salidas</h3>
+      <p>Gestión precisa de salidas de mercancía y movimientos internos. Genera reportes automáticos y lleva trazabilidad total.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><img src="img/control de costos.png" alt=""></div>
+      <h3>Control de Costos</h3>
+      <p>Monitoreo del valor total del inventario con métricas actualizadas. Detecta variaciones y toma decisiones basadas en datos.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- CAROUSEL -->
+<section class="carrusel">
+  <div class="section-label" style="color:rgba(255,255,255,0.5)">Módulos</div>
+  <h2 class="section-title">Explora el sistema</h2>
+  <p class="section-sub">Descubre cómo cada módulo trabaja en conjunto para mantenerte en control total.</p>
+
+  <div class="carousel-track">
+    <div class="carousel-slides">
+      <div class="slide active">
+        <div class="slide-icon"><img src="img/gestion de productos.jpg" alt="Gestión de Productos" width="300" height="300" loading="lazy"></div>
+        <h3>Gestión de Productos</h3>
+        <p>Agrega, edita y organiza todos tus productos fácilmente</p>
+      </div>
+      <div class="slide">
+        <div class="slide-icon"><img src="img/reportes.jpg" alt="Reportes en Tiempo Real" width="300" height="300" loading="lazy"></div>
+        <h3>Reportes en Tiempo Real</h3>
+        <p>Visualiza el estado de tu inventario con gráficas dinámicas</p>
+      </div>
+      <div class="slide">
+        <div class="slide-icon"><img src="img/alertas.jpg" alt="Alertas Automáticas" width="300" height="300" loading="lazy"></div>
+        <h3>Alertas Automáticas</h3>
+        <p>Recibe notificaciones cuando el stock baje del mínimo</p>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="car-btn" id="prevBtn">&#8592;</button>
+      <div class="carousel-dots">
+        <div class="dot active" data-i="0"></div>
+        <div class="dot" data-i="1"></div>
+        <div class="dot" data-i="2"></div>
+      </div>
+      <button class="car-btn" id="nextBtn">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAP -->
+<section class="mapa" id="ubicacion">
+  <div class="mapa-text">
+    <div class="section-label">Ubicación</div>
+    <h2 class="section-title">Encuéntranos en Bogotá</h2>
+    <p class="section-sub">Nuestro equipo está disponible para ayudarte con todo lo que necesites.</p>
+    <div class="mapa-info">
+      <div class="info-row"><span class="icon">📍</span> Bogotá, Colombia</div>
+      <div class="info-row"><span class="icon">🕐</span> Lun – Vie, 8:00 am – 5:00 pm</div>
+      <div class="info-row"><span class="icon">📧</span> soporte@essilorstore.com</div>
+    </div>
+  </div>
+  <iframe
+    src="https://www.google.com/maps?q=Bogota,Colombia&output=embed"
+    allowfullscreen loading="lazy">
+  </iframe>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">📦</div>
+        EssilorStore
+      </div>
+      <p>Sistema de control de inventario. Confiable, rápido y fácil de usar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sistema</h4>
+      <ul>
+        <li><a href="#">Inventario</a></li>
+        <li><a href="#">Salidas</a></li>
+        <li><a href="#">Costos</a></li>
+        <li><a href="#">Reportes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:soporte@essilorstore.com">soporte@essilorstore.com</a></li>
+        <li><a href="tel:+573001112233">+57 300 111 2233</a></li>
+        <li><span>Bogotá, Colombia</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 EssilorStore — Sistema de Inventario</p>
+    <div class="footer-developer">
+      <span>Desarrollador:</span>
+      <div class="social-links">
+        <a href="https://www.facebook.com/EstebanGabrielOchoaMunoz?locale=es_LA" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">f</a>
+        <a href="https://www.instagram.com/esteban_gabriel.8a/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">ig</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Carousel
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+  // Auto-advance
+  setInterval(() => goTo(current + 1), 4000);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .info-row').forEach((el, index) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${index * 0.15}s, transform 0.5s ease ${index * 0.15}s`;
+    observer.observe(el);
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const header = document.querySelector('header');
+  const headerRight = document.querySelector('.header-right');
+
+  hamburger.addEventListener('click', () => {
+    headerRight.classList.toggle('open');
+    hamburger.classList.toggle('open');
+  });
+
+  // Cerrar menú al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    if (!header.contains(e.target)) {
+      headerRight.classList.remove('open');
+      hamburger.classList.remove('open');
+    }
+  });
+
+  // Cerrar menú al hacer clic en un enlace
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      headerRight.classList.remove('open');
+      hamburger.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>

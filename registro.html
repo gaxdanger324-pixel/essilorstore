@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EssilorStore — Crear cuenta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilosregistro.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <img src="img/logoluxo.png" alt="Logo" onerror="this.parentElement.textContent='📦'">
+            </div>
+            EssilorStore
+        </a>
+    </header>
+
+    <main>
+        <div class="register-card">
+            <div class="card-header">
+                <h2>CREAR CUENTA</h2>
+                <p>Completa los datos para registrarte</p>
+            </div>
+
+            <!-- Alertas -->
+            <div class="alert-box error" id="alertError">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="alertErrorMsg">Ocurrió un error. Verifica los datos.</span>
+            </div>
+            <div class="alert-box success" id="alertSuccess">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                Cuenta creada exitosamente. Redirigiendo al login...
+            </div>
+
+            <!-- Nombre completo -->
+            <div class="form-group">
+                <label class="form-label" for="nombre">Nombre completo</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="m15.626 11.769a6 6 0 1 0 -7.252 0 9.008 9.008 0 0 0 -5.374 8.231 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 9.008 9.008 0 0 0 -5.374-8.231zm-7.626-4.769a4 4 0 1 1 4 4 4 4 0 0 1 -4-4zm10 14h-12a1 1 0 0 1 -1-1 7 7 0 0 1 14 0 1 1 0 0 1 -1 1z"/>
+                    </svg>
+                    <input type="text" id="nombre" class="form-input" placeholder="Tu nombre completo" autocomplete="name" spellcheck="false">
+                </div>
+                <div class="form-error" id="errNombre">
+                    <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    El nombre es requerido.
+                </div>
+            </div>
+
+            <!-- Usuario -->
+            <div class="form-group">
+                <label class="form-label" for="usuario">Usuario</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/>
+                    </svg>
+                    <input type="text" id="usuario" class="form-input" placeholder="Elige un usuario" autocomplete="username" spellcheck="false">
+                </div>
+                <div class="form-error" id="errUsuario">
+                    <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    El usuario es requerido.
+                </div>
+            </div>
+
+            <!-- Correo -->
+            <div class="form-group">
+                <label class="form-label" for="correo">Correo electrónico</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <input type="email" id="correo" class="form-input" placeholder="tu@correo.com" autocomplete="email">
+                </div>
+                <div class="form-error" id="errCorreo">
+                    <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Ingresa un correo válido.
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group">
+                <label class="form-label" for="contrasena">Contraseña</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M17 8h-1V6A6 6 0 0 0 5 6v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM7 6a4 4 0 0 1 8 0v2H7zm5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                    </svg>
+                    <input type="password" id="contrasena" class="form-input" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                    <button class="toggle-pass" type="button" id="togglePass1" aria-label="Mostrar contraseña">
+                        <svg id="eyeOpen1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                        <svg id="eyeClosed1" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-5 0-9.27-3.11-11-7a10.05 10.05 0 0 1 2.06-3.37M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9.27 3.11 11 7a10.12 10.12 0 0 1-1.38 2.49M3 3l18 18"/></svg>
+                    </button>
+                </div>
+                <!-- Barra de fuerza -->
+                <div class="strength-bar" id="strengthBar">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <div class="strength-label" id="strengthLabel"></div>
+                <div class="form-error" id="errContrasena">
+                    <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    La contraseña debe tener mínimo 6 caracteres.
+                </div>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="form-group">
+                <label class="form-label" for="confirmar">Confirmar contraseña</label>
+                <div class="input-wrap">
+                    <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M17 8h-1V6A6 6 0 0 0 5 6v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM7 6a4 4 0 0 1 8 0v2H7zm5 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                    </svg>
+                    <input type="password" id="confirmar" class="form-input" placeholder="Repite tu contraseña" autocomplete="new-password">
+                    <button class="toggle-pass" type="button" id="togglePass2" aria-label="Mostrar contraseña">
+                        <svg id="eyeOpen2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                        <svg id="eyeClosed2" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-5 0-9.27-3.11-11-7a10.05 10.05 0 0 1 2.06-3.37M9.9 4.24A9.12 9.12 0 0 1 12 4c5 0 9.27 3.11 11 7a10.12 10.12 0 0 1-1.38 2.49M3 3l18 18"/></svg>
+                    </button>
+                </div>
+                <div class="form-error" id="errConfirmar">
+                    <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Las contraseñas no coinciden.
+                </div>
+            </div>
+
+            <button class="btn-submit" id="btnRegistro" type="button">
+                <div class="spinner"></div>
+                <span class="btn-text">Crear cuenta</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </button>
+
+            <div class="divider"><span>¿Ya tienes cuenta?</span></div>
+
+            <a href="login.html" class="btn-login-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14"/>
+                </svg>
+                Iniciar sesión
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-copy">© 2026 EssilorStore — Sistema de Inventario.</p>
+    </footer>
+
+    <!-- Cargar configuración de Supabase -->
+    <script src="supabase-config.js"></script>
+
+    <script>
+    // ══════════════════════════════════════════════════════════
+    //  SISTEMA DE REGISTRO CON SUPABASE
+    // ══════════════════════════════════════════════════════════
+
+    // ── Toggle contraseñas ──
+    function setupToggle(btnId, inputId, openId, closedId) {
+        document.getElementById(btnId).addEventListener('click', () => {
+            const input = document.getElementById(inputId);
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            document.getElementById(openId).style.display  = isPass ? 'none'  : 'block';
+            document.getElementById(closedId).style.display = isPass ? 'block' : 'none';
+        });
+    }
+    setupToggle('togglePass1', 'contrasena', 'eyeOpen1', 'eyeClosed1');
+    setupToggle('togglePass2', 'confirmar',  'eyeOpen2', 'eyeClosed2');
+
+    // ── Fuerza de contraseña ──
+    const passInput     = document.getElementById('contrasena');
+    const strengthFill  = document.getElementById('strengthFill');
+    const strengthLabel = document.getElementById('strengthLabel');
+    const strengthBar   = document.getElementById('strengthBar');
+
+    passInput.addEventListener('input', () => {
+        const val = passInput.value;
+        if (!val) { strengthBar.style.display = 'none'; strengthLabel.textContent = ''; return; }
+        strengthBar.style.display = 'block';
+        let score = 0;
+        if (val.length >= 6)  score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        const levels = [
+            { pct: '20%',  color: '#ef4444', label: 'Muy débil' },
+            { pct: '40%',  color: '#f97316', label: 'Débil' },
+            { pct: '60%',  color: '#eab308', label: 'Moderada' },
+            { pct: '80%',  color: '#22c55e', label: 'Fuerte' },
+            { pct: '100%', color: '#10b981', label: 'Muy fuerte' },
+        ];
+        const lvl = levels[Math.min(score - 1, 4)] || levels[0];
+        strengthFill.style.width = lvl.pct;
+        strengthFill.style.background = lvl.color;
+        strengthLabel.textContent = lvl.label;
+        strengthLabel.style.color = lvl.color;
+    });
+
+    // ── Utilidades ──
+    function showErr(id, show) {
+        document.getElementById(id).classList.toggle('show', show);
+    }
+    function showAlert(id, show) {
+        document.getElementById(id).classList.toggle('show', show);
+    }
+
+    // ── Manejador de registro ──
+    document.getElementById('btnRegistro').addEventListener('click', registrarUsuario);
+
+    /**
+     * Función principal de registro
+     */
+    async function registrarUsuario() {
+        const nombre    = document.getElementById('nombre').value.trim();
+        const usuario   = document.getElementById('usuario').value.trim();
+        const correo    = document.getElementById('correo').value.trim();
+        const pass      = document.getElementById('contrasena').value;
+        const confirm   = document.getElementById('confirmar').value;
+
+        showAlert('alertError', false);
+        showAlert('alertSuccess', false);
+
+        // Validación del lado del cliente
+        let valid = true;
+        showErr('errNombre',    !nombre);   
+        if (!nombre) valid = false;
+        
+        showErr('errUsuario',   !usuario);  
+        if (!usuario) valid = false;
+        
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+        showErr('errCorreo',    !emailOk);  
+        if (!emailOk) valid = false;
+        
+        showErr('errContrasena', pass.length < 6); 
+        if (pass.length < 6) valid = false;
+        
+        showErr('errConfirmar',  pass !== confirm); 
+        if (pass !== confirm) valid = false;
+
+        if (!valid) return;
+
+        const btn = document.getElementById('btnRegistro');
+        btn.classList.add('loading');
+
+        try {
+            // ── Verificar si el usuario ya existe ──
+            const usuarioExist = await usuarioExiste(usuario);
+            if (usuarioExist) {
+                document.getElementById('alertErrorMsg').textContent = 'Ese nombre de usuario ya está en uso.';
+                showAlert('alertError', true);
+                btn.classList.remove('loading');
+                return;
+            }
+
+            // ── Verificar si el email ya existe ──
+            const emailExist = await emailExiste(correo);
+            if (emailExist) {
+                document.getElementById('alertErrorMsg').textContent = 'Ese email ya está registrado.';
+                showAlert('alertError', true);
+                btn.classList.remove('loading');
+                return;
+            }
+
+            // ── Crear el usuario en Supabase ──
+            const nuevoUsuario = await crearUsuario({
+                usuario: usuario,
+                nombre: nombre,
+                correo: correo,
+                contrasena: pass, // ⚠️ TODO: Implementar hashing
+                rol: 'usuario'
+            });
+
+            console.log('✅ Usuario creado:', nuevoUsuario);
+
+            // ── Registrar log de registro ──
+            await registrarLog(
+                nuevoUsuario.id || nuevoUsuario[0]?.id,
+                'usuario_registrado',
+                `Nuevo usuario registrado: ${usuario}`,
+                `Email: ${correo}, Nombre: ${nombre}`
+            );
+
+            // ── Guardar sesión en localStorage (opcional) ──
+            const sesion = {
+                id:        nuevoUsuario.id || nuevoUsuario[0]?.id,
+                usuario:   usuario,
+                nombre:    nombre,
+                correo:    correo,
+                rol:       'usuario',
+                fechaRegistro: new Date().toISOString()
+            };
+            localStorage.setItem('essilorSesion', JSON.stringify(sesion));
+
+            // ── Mostrar mensaje de éxito ──
+            showAlert('alertSuccess', true);
+
+            // ── Redirigir al login después de 1.8 segundos ──
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1800);
+
+        } catch (error) {
+            console.error('❌ Error en registro:', error);
+            document.getElementById('alertErrorMsg').textContent = error.message || 'Error al crear la cuenta. Intenta de nuevo.';
+            showAlert('alertError', true);
+        } finally {
+            btn.classList.remove('loading');
+        }
+    }
+
+    // ── Limpiar errores al escribir ──
+    ['nombre','usuario','correo','contrasena','confirmar'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+            const errMap = { 
+                nombre:'errNombre', 
+                usuario:'errUsuario', 
+                correo:'errCorreo', 
+                contrasena:'errContrasena', 
+                confirmar:'errConfirmar' 
+            };
+            showErr(errMap[id], false);
+            showAlert('alertError', false);
+        });
+    });
+
+    // ── Enter para enviar ──
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('btnRegistro').click();
+    });
+    </script>
+</body>
+</html>
